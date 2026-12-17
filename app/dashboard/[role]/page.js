@@ -45,17 +45,7 @@ export default function Dashboard() {
       <h1 className="text-4xl capitalize">{role} dashboard</h1>
       <p role="alert" className="text-chili">{msg}</p>
 
-      <div className="flex flex-wrap items-center gap-3">
-        {role !== "admin" && <a href={`/dashboard/${role}/profile`} className="btn">My profile</a>}
-        <a href={`/dashboard/${role}/${role === "admin" ? "transactions" : "payments"}`} className="btn">Payments</a>
-        {role === "manager" && <a href="/dashboard/manager/packages" className="btn">Manage packages</a>}
-        {role === "admin" && <>
-          <a href="/dashboard/admin/users" className="btn">Users</a>
-          <a href="/dashboard/admin/categories" className="btn">Categories</a>
-          <a href="/dashboard/admin/packages" className="btn">Packages</a>
-          <a href="/dashboard/admin/bookings" className="btn">All bookings</a>
-        </>}
-      </div>
+      
 
       {cards && <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {cards.map(([label, value]) => <div key={label} className="rounded-xl bg-white p-4">
