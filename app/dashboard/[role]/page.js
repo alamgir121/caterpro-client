@@ -16,7 +16,8 @@ export default function Dashboard() {
   const act = async (path, options) => { try { const r = await api(path, { ...options, secure: true }); if (r.url) location.href = r.url; else load(); } catch (e) { setMsg(e.message); } };
   const status = (b, s) => confirm(`Change this booking to ${s}?`) && act(`/bookings/${b._id}/status`, { method: "PATCH", body: { status: s } });
   return (<div className="wrap space-y-6"><h1 className="text-4xl capitalize">{role} dashboard</h1><p role="alert" className="text-chili">{msg}</p>
-      {role !== "admin" && <a href={`/dashboard/${role}/profile`} className="underline mr-4">My profile</a>}
+    {role !== "admin" && <a href={`/dashboard/${role}/profile`} className="underline mr-4">My profile</a>}
+    <a href={`/dashboard/${role}/${role === "admin" ? "transactions" : "payments"}`} className="underline mr-4">Payments</a>
     {role === "manager" && <a href="/dashboard/manager/packages" className="btn">Manage packages</a>}
     {role === "admin" && <div className="flex flex-wrap gap-3"><a href="/dashboard/admin/users" className="btn">Users</a><a href="/dashboard/admin/categories" className="btn">Categories</a><a href="/dashboard/admin/packages" className="btn">Packages</a><a href="/dashboard/admin/bookings" className="btn">All bookings</a></div>}
     {stats && <div className="grid grid-cols-2 gap-4 md:grid-cols-4">{[["Total bookings", stats.total[0]?.n || 0], ["Paid (BDT)", stats.revenue[0]?.amount || 0], ["Awaiting payment", stats.awaiting.length],
