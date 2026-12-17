@@ -8,7 +8,7 @@ Live URL: add after deployment
 - Email and Google login with role based dashboards (Admin, Manager, Customer)
 - Package search, category and price filters, sorting and pagination
 - Booking workflow with event progress tracking
-- SSLCommerz payment after service completion
+- Stripe payment after service completion
 - AI catering assistant
 
 ## npm packages
