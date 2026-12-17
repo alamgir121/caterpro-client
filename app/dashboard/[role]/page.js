@@ -16,8 +16,9 @@ export default function Dashboard() {
   const status = (b, s) => confirm(`Change this booking to ${s}?`) && act(`/bookings/${b._id}/status`, { method: "PATCH", body: { status: s } });
   return (<div className="wrap space-y-6"><h1 className="text-4xl capitalize">{role} dashboard</h1><p role="alert" className="text-chili">{msg}</p>
     {role === "manager" && <a href="/dashboard/manager/packages" className="btn">Manage packages</a>}
+    {role === "admin" && <div className="flex gap-3"><a href="/dashboard/admin/users" className="btn">Users</a><a href="/dashboard/admin/categories" className="btn">Categories</a></div>}
     {stats && <div className="grid grid-cols-2 gap-4 md:grid-cols-4">{[["Total bookings", stats.total[0]?.n || 0], ["Paid (BDT)", stats.revenue[0]?.amount || 0], ["Awaiting payment", stats.awaiting.length],
-      ["Completed", stats.statuses.find((s) => s._id === "Completed")?.n || 0]].map(([l, v]) => <div key={l} className="rounded-xl bg-white p-4"><p>{l}</p><p className="font-head text-3xl">{v}</p></div>)}</div>}
+    ["Completed", stats.statuses.find((s) => s._id === "Completed")?.n || 0]].map(([l, v]) => <div key={l} className="rounded-xl bg-white p-4"><p>{l}</p><p className="font-head text-3xl">{v}</p></div>)}</div>}
     {!rows ? <p>Loading bookings…</p> : !rows.length ? <p>No bookings yet.</p> : <div className="overflow-x-auto rounded-xl bg-white"><table className="w-full text-left [&_td]:p-3 [&_th]:p-3">
       <thead><tr>{["Customer", "Package", "Date", "Guests", "Total", "Status", "Payment", "Actions"].map((h) => <th key={h}>{h}</th>)}</tr></thead>
       <tbody>{rows.map((b) => <tr key={b._id} className="border-t border-leaf/15"><td>{b.customerName}</td><td>{b.package.name}</td><td>{b.eventDate.slice(0, 10)}</td><td>{b.guests}</td><td>{b.total}</td><td>{b.status}</td><td>{b.paymentStatus}</td>
