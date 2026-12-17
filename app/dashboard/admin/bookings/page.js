@@ -15,6 +15,8 @@ export default function AdminBookings() {
 
   if (isPending) return <p className="wrap">Loading…</p>;
   if (!ok) return <p className="wrap">You don’t have access to this page.</p>;
+  const handle = (b, action) => confirm(`Mark as ${action}?`) && api(`/bookings/${b._id}/issue`, { method: "PATCH", secure: true, body: { action } })
+    .then(() => api("/bookings", { secure: true })).then(setList).catch((e) => setMsg(e.message));
 
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const shown = list?.filter((b) => b.customerName.toLowerCase().includes(f.name.toLowerCase())
@@ -34,6 +36,9 @@ export default function AdminBookings() {
     {!shown ? <p>Loading…</p> : !shown.length ? <p>No bookings found.</p> : shown.map((b) => <details key={b._id} className="rounded-xl bg-white p-4">
       <summary className="cursor-pointer">{b.customerName}, {b.package.name}, {b.status}, {b.paymentStatus}</summary>
       <p>Date: {b.eventDate.slice(0, 10)}</p><p>Location: {b.location}</p><p>Guests: {b.guests}</p><p>Total: {b.total} BDT</p><p>Notes: {b.notes || "None"}</p>
+      {b.issue && <p>Issue by {b.issue.by} ({b.issue.status}): {b.issue.text}</p>}
+      <div className="flex gap-4"><button className="underline" onClick={() => handle(b, "resolve")}>Resolve</button>
+        <button className="text-chili underline" onClick={() => handle(b, "fraud")}>Mark fraud</button></div>
       <h3>Menu</h3>{b.package.menu.map((m, i) => <p key={i}>{m.name} ({m.category})</p>)}</details>)}
   </div>);
 }

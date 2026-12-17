@@ -32,6 +32,9 @@ export default function BookingDetails({ role }) {
       <p>Guests: {b.guests}</p><p>Instructions: {b.notes || "None"}</p>
       <p>Price per person: {b.package.price} BDT</p><p className="font-semibold">Total: {b.total} BDT</p>
       <p>Payment: {b.paymentStatus}</p>{b.paidTranId && <p className="break-all">Transaction ID: {b.paidTranId}</p>}</div>
+    {b.issue ? <p>Issue ({b.issue.status}): {b.issue.text}</p> : null}
+    {b.issue?.status !== "Open" && <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); send(`/bookings/${id}/issue`, "POST", { text: e.target.text.value }); e.target.reset(); }}>
+      <input name="text" className="field" required placeholder="Report a problem" /><button className="btn">Report</button></form>}
     <h2 className="text-2xl">Menu</h2>
     {b.package.menu.map((m, i) => <p key={i}>{m.name} ({m.category}): {m.description}</p>)}
     {role === "customer" && b.status === "Pending" &&
