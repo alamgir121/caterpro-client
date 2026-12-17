@@ -29,6 +29,7 @@ export default function BookingDetails({ role }) {
       ? <ol className="flex flex-wrap gap-2">{steps.map((s, i) => <li key={s} className={`rounded-full px-3 py-1 ${i <= steps.indexOf(b.status) ? "bg-leaf text-white" : "bg-white"}`}>{s}</li>)}</ol>
       : <p className="font-semibold">{b.status}</p>}
     <div className="rounded-xl bg-white p-4">
+      <p>Customer: {b.customerName}</p>
       <p>Event: {b.eventType}, {b.eventDate.slice(0, 10)}</p><p>Location: {b.location}</p>
       <p>Guests: {b.guests}</p><p>Instructions: {b.notes || "None"}</p>
       <p>Price per person: {b.package.price} BDT</p><p className="font-semibold">Total: {b.total} BDT</p>
