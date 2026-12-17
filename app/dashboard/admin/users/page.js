@@ -22,7 +22,10 @@ export default function Users() {
     <p role="status" className="text-chili">{msg}</p>
     {!shown ? <p>Loading users…</p> : !shown.length ? <p>No users found.</p> :
       <ul className="divide-y divide-leaf/15 rounded-xl bg-white">{shown.map((u) => <li key={u._id} className="flex flex-wrap items-center gap-4 p-4">
-        <div className="mr-auto"><h3>{u.name}</h3><p>{u.email}</p></div>
+        <div className="mr-auto">
+          <h3><a className="underline" href={`/dashboard/admin/users/${u._id}`}>{u.name}</a></h3>
+          <p>{u.email}</p>
+        </div>
         <select className="field !w-auto" value={u.role} disabled={u._id === data.user.id} onChange={(e) => change(u, { role: e.target.value })}>
           {["customer", "manager", "admin"].map((r) => <option key={r}>{r}</option>)}</select>
         <button className="underline" disabled={u._id === data.user.id} onClick={() => change(u, { active: u.active === false })}>
