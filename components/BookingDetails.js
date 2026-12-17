@@ -21,6 +21,7 @@ export default function BookingDetails({ role }) {
     catch (e) { setMsg(e.message); }
   }
   const review = (e) => { e.preventDefault(); send(`/bookings/${id}/review`, "POST", Object.fromEntries(new FormData(e.target))); };
+  const report = (e) => { e.preventDefault(); send(`/bookings/${id}/issue`, "POST", { text: e.target.text.value }); e.target.reset(); };
 
   return (<div className="wrap space-y-4"><h1 className="text-4xl">{b.package.name}</h1>
     <p role="alert" className="text-chili">{msg}</p>
@@ -32,14 +33,16 @@ export default function BookingDetails({ role }) {
       <p>Guests: {b.guests}</p><p>Instructions: {b.notes || "None"}</p>
       <p>Price per person: {b.package.price} BDT</p><p className="font-semibold">Total: {b.total} BDT</p>
       <p>Payment: {b.paymentStatus}</p>{b.paidTranId && <p className="break-all">Transaction ID: {b.paidTranId}</p>}</div>
-    {b.issue ? <p>Issue ({b.issue.status}): {b.issue.text}</p> : null}
-    {b.issue?.status !== "Open" && <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); send(`/bookings/${id}/issue`, "POST", { text: e.target.text.value }); e.target.reset(); }}>
+
+    {b.issue && <p>Issue ({b.issue.status}): {b.issue.text}</p>}
+    {b.issue?.status !== "Open" && <form className="flex gap-2" onSubmit={report}>
       <input name="text" className="field" required placeholder="Report a problem" /><button className="btn">Report</button></form>}
+
     <h2 className="text-2xl">Menu</h2>
     {b.package.menu.map((m, i) => <p key={i}>{m.name} ({m.category}): {m.description}</p>)}
     {role === "customer" && b.status === "Pending" &&
       <button className="btn" onClick={() => confirm("Cancel this booking?") && send(`/bookings/${id}/status`, "PATCH", { status: "Cancelled" })}>Cancel booking</button>}
-    {role === "customer" && b.status === "Completed" && b.paymentStatus !== "Paid" &&
+    {role === "customer" && b.status === "Completed" && b.paymentStatus === "Pending" &&
       <button className="btn" onClick={() => send(`/payments/init/${id}`, "POST")}>Pay now</button>}
     {b.review && <p>Review: {b.review.rating}/5, {b.review.comment}</p>}
     {role === "customer" && b.status === "Completed" && !b.review && <form onSubmit={review} className="space-y-2">
