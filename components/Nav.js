@@ -9,6 +9,7 @@ export default function Nav() {
     <button className="md:hidden" onClick={() => setOpen(!open)}>Menu</button>
     <div onClick={() => setOpen(false)} className={`${open ? "flex" : "hidden"} w-full flex-col gap-4 md:flex md:w-auto md:flex-row md:items-center`}>
       <Link href="/">Home</Link><Link href="/packages">Catering services</Link>
+      <Link href="/about">About us</Link><Link href="/contact">Contact</Link> 
       {u ? (<><Link href={`/dashboard/${u.role}`}>Dashboard</Link>
         <button onClick={async () => { await authClient.signOut(); location.href = "/"; }}>Log out {u.name}</button></>)
         : (<><Link href="/login">Log in</Link><Link href="/register" className="text-turmeric">Register</Link></>)}
