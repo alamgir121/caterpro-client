@@ -1,4 +1,5 @@
 import "./globals.css";
+
 import Nav from "@/components/Nav";
 import Chat from "@/components/Chat";
 export const metadata = { title: "CaterPro", description: "Book catering for your events" };
