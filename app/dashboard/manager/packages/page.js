@@ -7,11 +7,11 @@ const blank = () => ({ name: "", description: "", category: "", image: "", price
 const labels = { name: "Package name", category: "Catering category", image: "Image URL", price: "Price per person (BDT)", minGuests: "Minimum guests" };
 
 export default function ManagePackages() {
-  const { data, isPending } = authClient.useSession(), ok = data?.user.role === "manager";
+  const { data, isPending } = authClient.useSession(), ok = ["manager", "admin"].includes(data?.user.role);
   const [list, setList] = useState(null), [cats, setCats] = useState([]), [form, setForm] = useState(null);
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
   const load = () => api("/manage/packages", { secure: true }).then(setList).catch((e) => setMsg(e.message));
-  useEffect(() => { if (ok) { load(); api("/categories").then(setCats).catch(() => {}); } }, [ok]);
+  useEffect(() => { if (ok) { load(); api("/categories").then(setCats).catch(() => { }); } }, [ok]);
   if (isPending) return <p className="wrap">Loading…</p>;
   if (!ok) return <p className="wrap">You don’t have access to this page. <a href="/" className="underline">Go home</a></p>;
 
@@ -34,7 +34,7 @@ export default function ManagePackages() {
   }
 
   return (<div className="wrap space-y-6">
-    <div className="flex items-center justify-between"><h1 className="text-4xl">My packages</h1><button className="btn" onClick={() => { setMsg(""); setForm(blank()); }}>Add package</button></div>
+    <div className="flex items-center justify-between"><h1 className="text-4xl">{data.user.role === "admin" ? "Edit packages" : "My packages"}</h1>{data.user.role === "manager" && <button className="btn" onClick={() => { setMsg(""); setForm(blank()); }}>Add package</button>}</div>
     <p role="status" className="text-chili">{msg}</p>
     {form && <form onSubmit={save} className="space-y-3 rounded-2xl bg-white p-5">
       <h2 className="text-2xl">{form._id ? "Edit package" : "New package"}</h2>

@@ -18,6 +18,7 @@ export default function AdminPackages() {
   const shown = list?.filter((p) => `${p.name} ${p.category}`.toLowerCase().includes(search.toLowerCase()));
 
   return (<div className="wrap space-y-4"><h1 className="text-4xl">All packages</h1>
+    <a href="/dashboard/admin/packages/edit" className="btn">Edit package details</a>
     <input className="field" placeholder="Search by name or category" value={search} onChange={(e) => setSearch(e.target.value)} />
     <p role="status" className="text-chili">{msg}</p>
     {!shown ? <p>Loading…</p> : !shown.length ? <p>No packages found.</p> : shown.map((p) => <div key={p._id} className="rounded-xl bg-white p-4">
