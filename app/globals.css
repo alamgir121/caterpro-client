@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@theme { --color-leaf: #14432f; --color-turmeric: #f2b705; --color-chili: #a92f1c; --color-rice: #f5f8f2; --color-ink: #17231d;
+  --font-head: "Bricolage Grotesque", sans-serif; --font-sans: "Figtree", sans-serif; }
+body { background: var(--color-rice); color: var(--color-ink); }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 700; }
+.btn { @apply inline-block rounded-full bg-leaf px-5 py-2.5 font-semibold text-white hover:bg-ink disabled:opacity-50; }
+.field { @apply w-full rounded-lg border border-leaf/30 bg-white px-3 py-2; }
+.wrap { @apply mx-auto max-w-6xl px-4 py-10; }
