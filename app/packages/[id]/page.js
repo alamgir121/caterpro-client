@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { api, authClient } from "@/lib/client";
-
+import WishButton from "@/components/WishButton";
 export default function Details() {
   const { id } = useParams(), router = useRouter(), { data } = authClient.useSession();
   const [p, setP] = useState(null), [msg, setMsg] = useState(""), [guests, setGuests] = useState(""), [busy, setBusy] = useState(false);
@@ -25,6 +25,7 @@ export default function Details() {
       {p.images?.length > 0 && <div className="grid grid-cols-3 gap-3">
         {p.images.map((src, i) => <img key={i} src={src} alt="" className="h-28 w-full rounded-xl object-cover" />)}</div>}
       <h1 className="text-4xl">{p.name}</h1>
+      <WishButton id={id} />
       <p className="text-2xl font-semibold text-chili">{p.price} BDT per person</p>
       <p>{p.description}</p><p>{p.info}</p>
       <p>{p.category}. By {p.manager?.businessName || p.manager?.name}. Minimum {p.minGuests} guests.</p>

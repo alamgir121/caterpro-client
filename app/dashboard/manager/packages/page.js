@@ -42,6 +42,7 @@ export default function ManagePackages() {
         <input className="field" required value={form[k]} onChange={(e) => set(k, e.target.value)} list={k === "category" ? "cats" : undefined}
           type={k === "price" || k === "minGuests" ? "number" : k === "image" ? "url" : "text"} min={k === "price" || k === "minGuests" ? 1 : undefined} /></label>)}</div>
       <datalist id="cats">{cats.map((c) => <option key={c._id} value={c.name} />)}</datalist>
+      <textarea className="field" placeholder="More image URLs, one per line (max 5)" value={(form.images || []).join("\n")} onChange={(e) => set("images", e.target.value.split("\n"))} />
       <textarea className="field" required placeholder="Package description" value={form.description} onChange={(e) => set("description", e.target.value)} />
       <textarea className="field" placeholder="Additional information" value={form.info} onChange={(e) => set("info", e.target.value)} />
       <label className="flex gap-2"><input type="checkbox" checked={form.available} onChange={(e) => set("available", e.target.checked)} />Available for booking</label>

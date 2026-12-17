@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/client";
 
 const menu = {
-  customer: [["", "Overview"], ["packages", "Explore packages"], ["bookings", "My bookings"], ["payments", "Payments"], ["profile", "Profile"]],
-  manager: [["", "Overview"], ["packages", "Packages"], ["bookings", "Booking requests"], ["events", "Events"], ["payments", "Payments"], ["profile", "Profile"]],
+  customer: [["", "Overview"], ["packages", "Explore packages"], ["bookings", "My bookings"], ["payments", "Payments"], ["profile", "Profile"],["wishlist", "Wishlist"]],
+  manager: [["", "Overview"], ["packages", "Packages"], ["bookings", "Booking requests"], ["events", "Events"], ["payments", "Payments"], ["profile", "Profile"],["calendar", "Calendar"]],
   admin: [["", "Overview"], ["users", "Users"], ["categories", "Categories"], ["packages", "Packages"], ["bookings", "Bookings"], ["transactions", "Transactions"]],
 };
 
