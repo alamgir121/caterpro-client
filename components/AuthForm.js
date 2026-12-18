@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { authClient } from "@/lib/client";
+const googleEnabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true";
 export default function AuthForm({ register }) {
   const [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
   async function submit(e) {
@@ -15,5 +16,5 @@ export default function AuthForm({ register }) {
     <input name="email" required type="email" placeholder="Email" className="field" />
     <input name="password" required type="password" minLength={8} placeholder="Password" className="field" />
     <p role="alert" className="text-chili">{msg}</p><button className="btn w-full" disabled={busy}>{register ? "Create account" : "Log in"}</button>
-    <button type="button" className="w-full underline" onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/" })}>Continue with Google</button></form>);
+    {googleEnabled && <button type="button" className="w-full underline" onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/" })}>Continue with Google</button>}</form>);
 }
