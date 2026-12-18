@@ -1,14 +1,22 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { api } from "@/lib/client";
 export default function Chat() {
   const [open, setOpen] = useState(false), [log, setLog] = useState([]), [busy, setBusy] = useState(false);
+  const sending = useRef(false);
   async function send(e) {
     e.preventDefault();
+    if (sending.current) return;
     const form = e.target, message = form.q.value.trim(); if (!message) return;
-    form.reset(); setLog((l) => [...l, "You: " + message]); setBusy(true);
-    const reply = await api("/assistant", { method: "POST", body: { message } }).then((d) => d.reply).catch((x) => x.message);
-    setLog((l) => [...l, "Assistant: " + reply]); setBusy(false);
+    form.reset(); sending.current = true; setLog((l) => [...l, "You: " + message]); setBusy(true);
+    try {
+      const reply = await api("/assistant", { method: "POST", body: { message } })
+        .then((d) => d.reply || "Sorry, I could not answer that.")
+        .catch((x) => x.message || "Something went wrong");
+      setLog((l) => [...l, "Assistant: " + reply]);
+    } finally {
+      sending.current = false; setBusy(false);
+    }
   }
   return (<div className="fixed bottom-4 right-4 z-10 flex flex-col items-end gap-2">
     {open && <div className="w-80 rounded-2xl border border-leaf/30 bg-white p-3"><div className="max-h-72 space-y-2 overflow-y-auto">
