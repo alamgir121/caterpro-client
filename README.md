@@ -11,6 +11,8 @@ Live URL: add after deployment
 - Stripe payment after service completion
 - AI catering assistant
 
+
+
 ## npm packages
 next, react, react-dom, better-auth, mongodb, motion, react-hot-toast, tailwindcss, @tailwindcss/postcss
 

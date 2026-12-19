@@ -10,9 +10,9 @@ export default function Chat() {
     const form = e.target, message = form.q.value.trim(); if (!message) return;
     form.reset(); sending.current = true; setLog((l) => [...l, "You: " + message]); setBusy(true);
     try {
-      const reply = await api("/assistant", { method: "POST", body: { message } })
+      const reply = await api("/assistant", { method: "POST", body: { message }, signal: AbortSignal.timeout(20_000) })
         .then((d) => d.reply || "Sorry, I could not answer that.")
-        .catch((x) => x.message || "Something went wrong");
+        .catch((x) => x?.name === "TimeoutError" ? "Request timed out. Please try again." : x.message || "Something went wrong");
       setLog((l) => [...l, "Assistant: " + reply]);
     } finally {
       sending.current = false; setBusy(false);
